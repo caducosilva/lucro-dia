@@ -79,7 +79,7 @@ meu de ponta a ponta: "Lucro do Dia", um app de controle de lucro pra pequeno
 comerciante. Flutter + SQLite local, CI no GitHub que builda e assina o APK/AAB,
 auto-update via Releases na versão de fora da loja. Nada sai do aparelho.
 
-O código é aberto: github.com/abobicaduco/lucro-dia
+O código é aberto: github.com/caducosilva/lucro-dia
 
 A parte que ninguém avisa: pra publicar na Play com conta pessoal, precisa de 12
 testers no teste fechado por 14 dias. Se vocês toparem instalar e deixar rodando
@@ -154,7 +154,7 @@ Se você tem Android, o link de teste tá na bio 💚 me ajuda a colocar de pé?
 ```
 I built "Lucro do Dia", an offline profit tracker for small sellers (I run a small
 shop, so I'm the target user). Flutter, local SQLite, no accounts, no backend to
-pay for. Open source: github.com/abobicaduco/lucro-dia
+pay for. Open source: github.com/caducosilva/lucro-dia
 
 I'm stuck at the Play Store closed-testing requirement: 12 testers, 14 days. If
 you want to help a solo dev ship, join the test — takes a minute, keep it
@@ -186,8 +186,8 @@ instalar eu explico. Valeu demais! 🙏
 
 - **Teste na Play (o que conta pros 14 dias):** `LINK_OPT_IN`
 - **APK direto (pra quem não quer/consegue pela Play):**
-  `https://github.com/abobicaduco/lucro-dia/releases/latest` (baixa o `-universal.apk`)
-- **Código aberto:** `https://github.com/abobicaduco/lucro-dia`
+  `https://github.com/caducosilva/lucro-dia/releases/latest` (baixa o `-universal.apk`)
+- **Código aberto:** `https://github.com/caducosilva/lucro-dia`
 
 > ⚠️ Segurança: nada de token/chave nesses posts. Os links acima são todos
 > públicos e seguros. O keystore e o `abobi-ecosystem.json` NUNCA entram em post,

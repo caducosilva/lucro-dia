@@ -121,7 +121,7 @@ Baixe, comece a registrar hoje e descubra se você está realmente lucrando.
 ## 7. Hospedar a política de privacidade (URL público)
 
 Opção rápida: o arquivo `PRIVACIDADE.md` no GitHub já tem URL público
-(`https://github.com/abobicaduco/lucro-dia/blob/main/PRIVACIDADE.md`) — a Play
+(`https://github.com/caducosilva/lucro-dia/blob/main/PRIVACIDADE.md`) — a Play
 aceita. Opção melhor: publicar uma página `/lucro-dia/privacidade` em
 **abobiferramentas.com** e usar essa URL.
 

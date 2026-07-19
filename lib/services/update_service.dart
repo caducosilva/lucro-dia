@@ -29,7 +29,7 @@ class UpdateService {
   static final UpdateService instance = UpdateService._();
 
   /// Repositório que hospeda as releases (precisa ser público).
-  static const _owner = 'abobicaduco';
+  static const _owner = 'caducosilva';
   static const _repo = 'lucro-dia';
   static const _latestUrl =
       'https://api.github.com/repos/$_owner/$_repo/releases/latest';
