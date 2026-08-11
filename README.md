@@ -1,107 +1,91 @@
-# 💰 Lucro do Dia
+# lucro-dia
 
-**App Android gratuito para saber, sem complicação, se você está no lucro ou no prejuízo.**
-
-Feito para quem lida com dinheiro todo dia: dono de comércio (feirante, MEI,
-revendedor, autônomo) **ou** qualquer pessoa que queira organizar as finanças
-pessoais. Você anota o que entrou e o que saiu, e o app responde na hora.
-
-Funciona **offline**, sem cadastro e sem nuvem. Seus dados ficam **só no seu
-celular**. Roda em **Android 7.0 ou superior**.
-
-<!-- Sugestão: adicionar aqui um print da tela inicial e do carrossel de telas. -->
+Aplicativo mobile em Flutter para gestão financeira pessoal e controle diário de lucros e despesas.
 
 ---
 
-## ✨ O que o app faz
+## O problema
 
-- **Dois modos de uso** (você escolhe ao abrir, e pode trocar depois):
-  - 🏪 **Comércio** — registra *vendas* e *compras* e mostra o **lucro do mês**.
-  - 👤 **Pessoal** — registra *entradas* e *gastos* e mostra o **saldo do mês**.
-- Resposta na hora, em palavras simples: "Você está lucrando" / "Você está no
-  prejuízo" (ou "no positivo" / "no negativo").
-- Resumo do mês, do "até hoje" e histórico completo (editar e apagar registros).
-- Navegue por qualquer mês para comparar.
-- **100% offline**, sem login, sem propaganda invasiva.
-
-## 📥 Como baixar e instalar (passo a passo)
-
-1. Abra a página de **[Releases](../../releases/latest)** no celular.
-2. Baixe o arquivo que termina em **`.apk`** (o `universal` funciona em qualquer
-   aparelho).
-3. Toque no arquivo baixado e, se pedir, permita **"instalar de fontes
-   desconhecidas"**.
-4. Pronto! Abra o app e escolha se vai usar para *comércio* ou *finanças
-   pessoais*.
-
-> 📱 Também será publicado na **Google Play** em breve.
-
-## 🔄 Atualizações
-
-O próprio app **avisa quando sai uma versão nova** (no máximo uma vez por dia, até
-você atualizar) e baixa o APK certo para o seu aparelho. Nada dos seus dados é
-enviado nesse processo.
-
-## 🔒 Privacidade
-
-Todos os registros ficam **apenas no seu celular** (banco local SQLite). Não há
-login, conta, nuvem nem coleta de dados financeiros. A versão da Play Store exibe
-anúncios (Google AdMob), que usam o identificador de publicidade do aparelho —
-detalhes na [Política de Privacidade](PRIVACIDADE.md).
+1. **O que é:** O **lucro-dia** é um aplicativo mobile multiplataforma construído em Flutter.
+2. **Qual necessidade ataca:** Ajuda autônomos e pequenos empreendedores a registrarem seus ganhos diários de forma rápida.
+3. **Por que existe:** Planilhas complexas de finanças desestimulam o registro diário do fluxo de caixa.
+4. **Qual o objetivo:** Permitir anotar o lucro do dia em menos de 10 segundos no celular.
 
 ---
 
-## 🛠️ Para desenvolvedores
+## Recursos
 
-App **Flutter** (Android), pensado para ser simples de manter e fácil de publicar.
+- ✅ **Registro Ultrarrápido:** Interface otimizada para lançamentos diários sem burocracia.
+- ✅ **Gráficos e Relatórios:** Visualização clara do fluxo financeiro mensal.
+- ✅ **Funcionamento Offline:** Salva os dados localmente no dispositivo.
 
-**Stack:** Flutter · Dart · SQLite (`sqflite`) · Material 3 · GitHub Actions (CI).
+---
 
-**Destaques de arquitetura:**
-- **Dados 100% locais** em SQLite (`services/database_service.dart`), sem backend.
-- **Modo de uso** (comércio/pessoal) via `config/app_mode.dart`: um único conjunto
-  de `Labels` troca toda a terminologia sem mexer no modelo de dados.
-- **Flag de build** (`--dart-define=DISTRO=play`) que liga o AdMob e desliga a
-  auto-atualização OTA na versão da Play (política da loja), mantendo a versão do
-  GitHub com anúncios desligados e OTA ativo.
-- **CI que assina e publica:** ao enviar uma tag `v*`, o GitHub Actions compila os
-  APKs por arquitetura, assina com o keystore de release (via *secrets*) e cria a
-  Release automaticamente.
+## Instalação
 
+### Pré-requisitos
+- Flutter SDK 3.20.0 ou superior
+
+### Compilação
 ```bash
+git clone https://github.com/caducosilva/lucro-dia.git
+cd lucro-dia
 flutter pub get
-flutter build apk --release                         # versão do GitHub
-flutter build appbundle --release --dart-define=DISTRO=play   # versão da Play
 ```
 
-**Estrutura:**
-```
-lib/
-  main.dart                     # app, tema, localização pt_BR
-  config/app_mode.dart          # modos comércio/pessoal + textos
-  config/build_config.dart      # flags de distribuição (ads, OTA)
-  models/transaction.dart       # transação e resumo do mês
-  services/database_service.dart# SQLite local (CRUD + cálculo do resumo)
-  services/ads_service.dart     # AdMob (só na versão da Play)
-  services/update_service.dart  # checagem opcional de nova versão
-  screens/                      # início, registrar, histórico, sobre, doação
+---
+
+## Como usar
+
+Execute o app no emulador ou dispositivo conectado:
+```bash
+flutter run
 ```
 
-## 📄 Licença
+---
 
-MIT © 2026 Carlos Eduardo (@caducosilva)
+## Configuração
 
-## Autor
+| Arquivo | Função |
+|---|---|
+| `analysis_options.yaml` | Regras de análise do código Dart |
 
-**CADUCOSILVA** — [Carlos Eduardo (@caducosilva)](https://github.com/caducosilva)  
-Contato: abobicarlo@gmail.com
+---
 
-Doações via PIX (chave aleatória): `f74458dc-2a36-49bd-9250-1cef4365ebb8`
+## Detalhes técnicos relevantes
 
-## Contato
+- **Framework:** Flutter + Dart.
+- **Armazenamento:** Banco de dados SQLite local.
 
-Autor: Carlos Eduardo
+---
 
-- LinkedIn: https://www.linkedin.com/in/carlos-da-silva20ba5740a
-- Instagram: https://www.instagram.com/caducosilva
-- GitHub: https://github.com/caducosilva
+## Testes
+
+Executar testes do Flutter:
+```bash
+flutter test
+```
+
+---
+
+## Problemas comuns
+
+| Mensagem de erro | Causa provável | Solução |
+|---|---|---|
+| `No supported devices connected` | Nenhum celular ou emulador detectado pelo Flutter | Inicie um emulador Android/iOS ou conecte o celular via USB |
+
+---
+
+## Apoie o projeto
+
+Se este projeto te ajudou, considere fazer uma doação via PIX:
+
+```
+f74458dc-2a36-49bd-9250-1cef4365ebb8
+```
+
+---
+
+## Licença
+
+[MIT](LICENSE) — Carlos Eduardo
