@@ -81,7 +81,7 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
     final monthLabel =
         DateFormat('MMMM yyyy', 'pt_BR').format(widget.month);
     return Scaffold(
-      appBar: AppBar(title: Text('Registros — $monthLabel')),
+      appBar: AppBar(title: Text('$monthLabel')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _items.isEmpty

@@ -229,12 +229,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 16),
                   if (s != null) ...[
-                    _StatusBanner(summary: s),
-                    const SizedBox(height: 16),
+                    if (s.balanceCents != 0) ...[
+                      _StatusBanner(summary: s),
+                      const SizedBox(height: 16),
+                    ],
                     _BigCard(
                       title: l.monthResultTitle,
                       value: formatCents(s.balanceCents),
-                      subtitle: s.isProfit
+                      subtitle: s.balanceCents == 0
+                          ? 'Entradas e saídas estão iguais'
+                          : s.isProfit
                           ? l.positiveSubtitle
                           : l.negativeSubtitle,
                       color: s.isProfit ? Cores.entrada : Cores.saida,

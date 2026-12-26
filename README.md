@@ -1,91 +1,74 @@
-# lucro-dia
+![Lucro do Dia](documentacao/imagens/capa.png)
 
-Aplicativo mobile em Flutter para gestão financeira pessoal e controle diário de lucros e despesas.
+# Lucro do Dia
 
----
+Anote o que entrou e o que saiu, e veja na hora se o mês está no lucro. Serve para o comércio e para as contas de casa.
 
-## O problema
+| | |
+| :-- | :-- |
+| Aparelho | Android |
+| Internet | Não precisa. Só é usada para procurar versão nova |
+| Seus dados | Ficam no celular |
+| Feito com | Flutter e SQLite |
+| Licença | [MIT](LICENSE) |
 
-1. **O que é:** O **lucro-dia** é um aplicativo mobile multiplataforma construído em Flutter.
-2. **Qual necessidade ataca:** Ajuda autônomos e pequenos empreendedores a registrarem seus ganhos diários de forma rápida.
-3. **Por que existe:** Planilhas complexas de finanças desestimulam o registro diário do fluxo de caixa.
-4. **Qual o objetivo:** Permitir anotar o lucro do dia em menos de 10 segundos no celular.
+### [Baixar o aplicativo](https://github.com/caducosilva/lucro-dia/releases/latest)
 
----
+Na dúvida sobre qual arquivo baixar, escolha o que termina em `arm64-v8a.apk`.
 
-## Recursos
+<p>
+  <img src="documentacao/imagens/tela-1.png" width="250" alt="Resumo do mês">
+  <img src="documentacao/imagens/tela-2.png" width="250" alt="Registros do mês">
+</p>
 
-- ✅ **Registro Ultrarrápido:** Interface otimizada para lançamentos diários sem burocracia.
-- ✅ **Gráficos e Relatórios:** Visualização clara do fluxo financeiro mensal.
-- ✅ **Funcionamento Offline:** Salva os dados localmente no dispositivo.
+## Usar
 
----
+1. Na primeira vez, escolha **Comércio** ou **Finanças pessoais**.
+2. Toque em **Registrar** e informe o valor.
+3. O resultado do mês aparece na tela inicial.
 
-## Instalação
+No **Histórico**, toque em um registro para corrigir ou segure para excluir.
 
-### Pré-requisitos
-- Flutter SDK 3.20.0 ou superior
+## Como funciona
 
-### Compilação
+```text
+ registrar venda ou compra
+        |
+        v
+ banco de dados no celular
+        |
+        v
+ entradas do mês - saídas do mês = resultado
+        |
+        +---- positivo: lucro
+        +---- negativo: prejuízo
+```
+
+## Compilar
+
+Precisa do Flutter 3.44 ou mais novo.
+
 ```bash
 git clone https://github.com/caducosilva/lucro-dia.git
 cd lucro-dia
 flutter pub get
-```
-
----
-
-## Como usar
-
-Execute o app no emulador ou dispositivo conectado:
-```bash
-flutter run
-```
-
----
-
-## Configuração
-
-| Arquivo | Função |
-|---|---|
-| `analysis_options.yaml` | Regras de análise do código Dart |
-
----
-
-## Detalhes técnicos relevantes
-
-- **Framework:** Flutter + Dart.
-- **Armazenamento:** Banco de dados SQLite local.
-
----
-
-## Testes
-
-Executar testes do Flutter:
-```bash
 flutter test
+flutter build apk
 ```
 
----
+## Privacidade
 
-## Problemas comuns
+A versão deste repositório não tem propaganda. O texto completo está em [PRIVACIDADE.md](PRIVACIDADE.md).
 
-| Mensagem de erro | Causa provável | Solução |
-|---|---|---|
-| `No supported devices connected` | Nenhum celular ou emulador detectado pelo Flutter | Inicie um emulador Android/iOS ou conecte o celular via USB |
+## Histórico
 
----
+| Versão | Data | Mudança |
+| :-- | :-- | :-- |
+| 1.1.0 | 26/12/2026 | Visual novo em tema escuro |
+| 1.0.2 | 01/07/2026 | Ajustes |
 
-## Apoie o projeto
+## Apoie
 
-Se este projeto te ajudou, considere fazer uma doação via PIX:
+Se ajudou, um Pix é bem-vindo: `f74458dc-2a36-49bd-9250-1cef4365ebb8`
 
-```
-f74458dc-2a36-49bd-9250-1cef4365ebb8
-```
-
----
-
-## Licença
-
-[MIT](LICENSE) — Carlos Eduardo
+Feito por [Carlos Eduardo](https://github.com/caducosilva), sob licença [MIT](LICENSE).
