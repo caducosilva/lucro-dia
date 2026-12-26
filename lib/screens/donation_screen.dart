@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/pix_donation_card.dart';
+import '../config/tema.dart';
 
 class DonationScreen extends StatelessWidget {
   const DonationScreen({super.key});
@@ -19,12 +20,12 @@ class DonationScreen extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFFCE4EC),
+                    color: Cores.elevado,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.favorite,
-                    color: Color(0xFFD81B60),
+                    color: Cores.destaque,
                     size: 44,
                   ),
                 ),
@@ -41,7 +42,7 @@ class DonationScreen extends StatelessWidget {
                   'de qualquer valor. 💚',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         height: 1.5,
-                        color: Colors.black87,
+                        color: Cores.texto,
                       ),
                   textAlign: TextAlign.center,
                 ),

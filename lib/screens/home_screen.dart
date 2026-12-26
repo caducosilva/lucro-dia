@@ -12,6 +12,7 @@ import 'add_transaction_screen.dart';
 import 'transactions_list_screen.dart';
 import 'about_screen.dart';
 import 'donation_screen.dart';
+import '../config/tema.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -49,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Text(
               'Você pode trocar depois na tela "Sobre".',
-              style: TextStyle(color: Colors.black54),
+              style: TextStyle(color: Cores.apoio),
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
@@ -144,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 icon: const Icon(Icons.arrow_upward),
                 label: Text(AppModeStore.labels.registerIncomeBtn),
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.green.shade600,
+                  backgroundColor: Cores.entrada,
                   minimumSize: const Size.fromHeight(52),
                 ),
               ),
@@ -154,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 icon: const Icon(Icons.arrow_downward),
                 label: Text(AppModeStore.labels.registerExpenseBtn),
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.red.shade600,
+                  backgroundColor: Cores.saida,
                   minimumSize: const Size.fromHeight(52),
                 ),
               ),
@@ -185,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
             icon: const Icon(Icons.favorite_outline),
-            color: const Color(0xFFD81B60),
+            color: Cores.destaque,
           ),
           IconButton(
             tooltip: 'Sobre',
@@ -236,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       subtitle: s.isProfit
                           ? l.positiveSubtitle
                           : l.negativeSubtitle,
-                      color: s.isProfit ? Colors.green : Colors.red,
+                      color: s.isProfit ? Cores.entrada : Cores.saida,
                       icon: s.isProfit ? Icons.trending_up : Icons.trending_down,
                     ),
                     const SizedBox(height: 12),
@@ -246,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: _MiniCard(
                             title: l.incomeCard,
                             value: formatCents(s.salesCents),
-                            color: Colors.green,
+                            color: Cores.entrada,
                             icon: Icons.arrow_upward,
                           ),
                         ),
@@ -255,7 +256,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: _MiniCard(
                             title: l.expenseCard,
                             value: formatCents(s.purchasesCents),
-                            color: Colors.red,
+                            color: Cores.saida,
                             icon: Icons.arrow_downward,
                           ),
                         ),
@@ -277,21 +278,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             _LineRow(
                               label: l.incomeUntilToday,
                               value: formatCents(s.salesUntilTodayCents),
-                              color: Colors.green,
+                              color: Cores.entrada,
                             ),
                             const Divider(height: 20),
                             _LineRow(
                               label: l.expenseUntilToday,
                               value: formatCents(s.purchasesUntilTodayCents),
-                              color: Colors.red,
+                              color: Cores.saida,
                             ),
                             const Divider(height: 20),
                             _LineRow(
                               label: 'Saldo até hoje',
                               value: formatCents(s.balanceUntilTodayCents),
                               color: s.isProfitUntilToday
-                                  ? Colors.green
-                                  : Colors.red,
+                                  ? Cores.entrada
+                                  : Cores.saida,
                               bold: true,
                             ),
                           ],
@@ -358,21 +359,21 @@ class _SupportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
-      color: const Color(0xFFFFF1F4),
+      color: Cores.superficie,
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              const Icon(Icons.favorite, color: Color(0xFFD81B60), size: 30),
+              const Icon(Icons.favorite, color: Cores.destaque, size: 30),
               const SizedBox(width: 14),
               const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Gostou do app? Apoie com um Pix 💚',
+                      'Gostou do app? Apoie com um Pix',
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                     SizedBox(height: 2),
@@ -380,12 +381,12 @@ class _SupportCard extends StatelessWidget {
                       BuildConfig.adsEnabled
                           ? 'App gratuito. Qualquer valor ajuda a manter o projeto.'
                           : 'Gratuito e sem propaganda. Qualquer valor ajuda.',
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                      style: TextStyle(fontSize: 12, color: Cores.apoio),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Colors.black38),
+              const Icon(Icons.chevron_right, color: Cores.apoio),
             ],
           ),
         ),
@@ -443,10 +444,10 @@ class _StatusBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: (profit ? Colors.green : Colors.red).withValues(alpha: 0.12),
+        color: (profit ? Cores.entrada : Cores.saida).withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: (profit ? Colors.green : Colors.red).withValues(alpha: 0.4),
+          color: (profit ? Cores.entrada : Cores.saida).withValues(alpha: 0.4),
         ),
       ),
       child: Row(
@@ -454,7 +455,7 @@ class _StatusBanner extends StatelessWidget {
           Icon(
             profit ? Icons.sentiment_satisfied_alt : Icons.sentiment_dissatisfied,
             size: 36,
-            color: profit ? Colors.green.shade700 : Colors.red.shade700,
+            color: profit ? Cores.entrada : Cores.saida,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -464,7 +465,7 @@ class _StatusBanner extends StatelessWidget {
                   : AppModeStore.labels.bannerNegative,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
-                color: profit ? Colors.green.shade900 : Colors.red.shade900,
+                color: profit ? Cores.entrada : Cores.saida,
               ),
             ),
           ),
@@ -486,7 +487,7 @@ class _BigCard extends StatelessWidget {
   final String title;
   final String value;
   final String subtitle;
-  final MaterialColor color;
+  final Color color;
   final IconData icon;
 
   @override
@@ -500,7 +501,7 @@ class _BigCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, color: color.shade700),
+                Icon(icon, color: color),
                 const SizedBox(width: 8),
                 Text(title, style: Theme.of(context).textTheme.titleMedium),
               ],
@@ -511,7 +512,7 @@ class _BigCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
-                color: color.shade800,
+                color: color,
               ),
             ),
             const SizedBox(height: 4),
@@ -533,7 +534,7 @@ class _MiniCard extends StatelessWidget {
 
   final String title;
   final String value;
-  final MaterialColor color;
+  final Color color;
   final IconData icon;
 
   @override
@@ -544,7 +545,7 @@ class _MiniCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: color.shade700, size: 22),
+            Icon(icon, color: color, size: 22),
             const SizedBox(height: 8),
             Text(title, style: const TextStyle(fontSize: 13)),
             const SizedBox(height: 4),
@@ -553,7 +554,7 @@ class _MiniCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
-                color: color.shade800,
+                color: color,
               ),
             ),
           ],
@@ -573,7 +574,7 @@ class _LineRow extends StatelessWidget {
 
   final String label;
   final String value;
-  final MaterialColor color;
+  final Color color;
   final bool bold;
 
   @override
@@ -591,7 +592,7 @@ class _LineRow extends StatelessWidget {
           value,
           style: TextStyle(
             fontWeight: bold ? FontWeight.bold : FontWeight.w600,
-            color: color.shade800,
+            color: color,
             fontSize: bold ? 18 : 15,
           ),
         ),

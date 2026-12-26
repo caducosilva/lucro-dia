@@ -6,6 +6,7 @@ import '../models/transaction.dart';
 import '../services/database_service.dart';
 import '../utils/currency.dart';
 import 'add_transaction_screen.dart';
+import '../config/tema.dart';
 
 class TransactionsListScreen extends StatefulWidget {
   const TransactionsListScreen({super.key, required this.month});
@@ -99,7 +100,7 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, i) {
                     final tx = _items[i];
-                    final color = tx.isSale ? Colors.green : Colors.red;
+                    final color = tx.isSale ? Cores.entrada : Cores.saida;
                     return Card(
                       child: ListTile(
                         leading: CircleAvatar(
@@ -108,7 +109,7 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
                             tx.isSale
                                 ? Icons.arrow_upward
                                 : Icons.arrow_downward,
-                            color: color.shade700,
+                            color: color,
                           ),
                         ),
                         title: Text(
@@ -127,7 +128,7 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
                           formatCents(tx.amountCents),
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: color.shade800,
+                            color: color,
                             fontSize: 16,
                           ),
                         ),

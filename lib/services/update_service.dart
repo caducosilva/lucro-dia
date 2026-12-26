@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../config/tema.dart';
 
 /// Checagem de atualização via API pública de releases do GitHub.
 ///
@@ -179,7 +180,7 @@ class UpdateService {
                 'Seus registros ficam só no celular. A atualização baixa o app '
                 'novo; seus dados não são enviados para ninguém.\n\n'
                 'Se escolher "Agora não", a gente te lembra de novo amanhã.',
-                style: TextStyle(fontSize: 13, color: Colors.black54),
+                style: TextStyle(fontSize: 13, color: Cores.apoio),
               ),
             ],
           ),

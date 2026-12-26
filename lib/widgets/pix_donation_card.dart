@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../utils/pix.dart';
+import '../config/tema.dart';
 
 /// Cartão de doação via Pix reutilizável (tela Sobre e tela Apoiar).
 ///
@@ -34,8 +35,8 @@ class PixDonationCard extends StatelessWidget {
         if (showIntro) ...[
           const Text(
             'Este app é gratuito e sem propaganda. Se ele te ajudou e você '
-            'quiser contribuir, qualquer valor é bem-vindo — você escolhe '
-            'quanto. Obrigado! 💚',
+            'quiser contribuir, qualquer valor é bem-vindo, você escolhe '
+            'quanto. Obrigado!',
             style: TextStyle(height: 1.5),
           ),
           const SizedBox(height: 16),
@@ -46,7 +47,7 @@ class PixDonationCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.black12),
+              border: Border.all(color: Cores.linha),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.06),
@@ -72,7 +73,7 @@ class PixDonationCard extends StatelessWidget {
         const Center(
           child: Text(
             'Aponte a câmera do seu banco para o QR',
-            style: TextStyle(fontSize: 12, color: Colors.black54),
+            style: TextStyle(fontSize: 12, color: Cores.apoio),
           ),
         ),
         const SizedBox(height: 16),
@@ -121,9 +122,9 @@ class _CopyRow extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.04),
+          color: Cores.superficie,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.black12),
+          border: Border.all(color: Cores.linha),
         ),
         child: Row(
           children: [
@@ -133,7 +134,7 @@ class _CopyRow extends StatelessWidget {
                 children: [
                   Text(
                     rotulo,
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(fontSize: 12, color: Cores.apoio),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -146,7 +147,7 @@ class _CopyRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.copy, size: 20, color: Color(0xFF1B7F5C)),
+            const Icon(Icons.copy, size: 20, color: Cores.destaque),
           ],
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_mode.dart';
 import '../widgets/pix_donation_card.dart';
+import '../config/tema.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -69,11 +70,11 @@ class _AboutScreenState extends State<AboutScreen> {
                   width: 88,
                   height: 88,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1B7F5C),
+                    color: Cores.destaque,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Icon(Icons.show_chart,
-                      color: Colors.white, size: 52),
+                      color: Cores.sobreDestaque, size: 52),
                 ),
                 const SizedBox(height: 12),
                 const Text(
@@ -238,7 +239,7 @@ class _Secao extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF1B7F5C)),
+                Icon(icon, color: Cores.destaque),
                 const SizedBox(width: 8),
                 Text(
                   titulo,
@@ -277,9 +278,9 @@ class _LinhaCopiavel extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.04),
+          color: Cores.superficie,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.black12),
+          border: Border.all(color: Cores.linha),
         ),
         child: Row(
           children: [
@@ -289,7 +290,7 @@ class _LinhaCopiavel extends StatelessWidget {
                 children: [
                   Text(
                     rotulo,
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(fontSize: 12, color: Cores.apoio),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -302,7 +303,7 @@ class _LinhaCopiavel extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.copy, size: 20, color: Color(0xFF1B7F5C)),
+            const Icon(Icons.copy, size: 20, color: Cores.destaque),
           ],
         ),
       ),
